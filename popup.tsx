@@ -18,12 +18,25 @@ interface Message {
 
 function IndexPopup() {
   const [webpageURL, setWebpageURL] = useState<string>("")
-  const [chatSummaryText, setChatSummaryText] = useState("")
+  const [chatSummaryText, setChatSummaryText] = useState("Loading Summary...")
   const [isSummaryVisible, setIsSummaryVisible] = useState(true)
 
   const [resetInputTrigger, setResetInputTrigger] = useState(false)
   const [currentQuestion, setCurrentQuestion] = useState("")
   const [history, setHistory] = useState<Message[]>([])
+
+  // Fetching the current tab URL
+  useEffect(() => {
+    // Using chrome.tabs requires this to be run in a Chrome extension environment
+    if (chrome.tabs) {
+      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+        if (tabs[0]?.url) {
+          setWebpageURL(tabs[0].url)
+          scrapeAndSummarizeText(tabs[0].url)
+        }
+      })
+    }
+  }, [])
 
   const handleURLChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setWebpageURL(event.target.value)
@@ -33,9 +46,9 @@ function IndexPopup() {
     setCurrentQuestion(newQuestion)
   }
 
-  const scrapeAndSummarizeText = () => {
-    // URL encode the webpageURL for the scraping request
-    const encodedPageURL = encodeURIComponent(webpageURL)
+  const scrapeAndSummarizeText = (url: string) => {
+    // URL encode the url for the scraping request
+    const encodedPageURL = encodeURIComponent(url)
 
     // Make the scraping request
     fetch(`http://127.0.0.1:8000/scrape/text/?url=${encodedPageURL}`, {
@@ -76,6 +89,10 @@ function IndexPopup() {
         // Update your state or UI component with the summary text
         // Assuming `summaryText` is the state variable holding the summary and `setSummaryText` is the method to update it
         setChatSummaryText(summaryData.response)
+        setHistory((prevHistory) => [
+          ...prevHistory,
+          { text: "How may I help you?", isSender: false }
+        ])
       })
       .catch((error) => {
         console.error("Error processing the text:", error)
@@ -148,7 +165,7 @@ function IndexPopup() {
           <div
             title="Summarize and Chat"
             onClick={() => {
-              scrapeAndSummarizeText()
+              scrapeAndSummarizeText(webpageURL)
             }}
             className="flex w-fit cursor-pointer items-center justify-center rounded-lg bg-[#0A5463] px-3 py-1">
             <IoChatbox className="text-xl text-white" />{" "}
