@@ -138,10 +138,10 @@ function IndexPopup() {
   }, [webpageURL])
 
   return (
-    <div className="w-[400px] h-[600px]">
-      <div className="w-full flex flex-col items-center justify-between h-full overflow-x-hidden bg-gradient-to-t from-[#CEEBF1] to-[#FFFFFF] to-70%">
+    <div className="h-[600px] w-[400px]">
+      <div className="flex h-full w-full flex-col items-center justify-between overflow-x-hidden bg-gradient-to-t from-[#CEEBF1] to-[#FFFFFF] to-70%">
         {/* WPI and Tagline */}
-        <div className="flex p-4 w-full items-center justify-around gap-x-4 select-none">
+        <div className="flex w-full select-none items-center justify-around gap-x-4 p-4">
           <div className="cursor-pointer">
             <h2 className="text-4xl font-bold text-[#0A5463]">WPI</h2>
           </div>
@@ -151,7 +151,7 @@ function IndexPopup() {
         </div>
 
         {/* WebPage Link and Chat Button */}
-        <div className="p-4 flex w-full gap-x-2 ">
+        <div className="flex w-full gap-x-2 p-4 ">
           {" "}
           {/* WebPage Link Input Field */}
           <input
@@ -173,7 +173,7 @@ function IndexPopup() {
         </div>
 
         {/* Summary Section */}
-        <div className="w-5/6 items-around mb-4 flex flex-col justify-center gap-y-2 rounded-lg bg-[#DCDDDE] px-2 py-1">
+        <div className="items-around mb-4 flex w-5/6 flex-col justify-center gap-y-2 rounded-lg bg-[#DCDDDE] px-2 py-1">
           <div
             className="flex cursor-pointer items-center justify-between"
             onClick={() => setIsSummaryVisible(!isSummaryVisible)}>
@@ -199,14 +199,17 @@ function IndexPopup() {
         </div>
 
         <div>
-          <div className="w-full py-100 m-3 flex gap-x-2">
+          <div className="py-100 m-3 flex w-full gap-x-2">
             <ChatBar
               resetTrigger={resetInputTrigger}
               onTextChange={handleQuestionChange}
               sendRequest={() => sendRequest()}
             />
             <div
-              onClick={() => sendRequest()}
+              onClick={() => {
+                setCurrentQuestion("")
+                sendRequest()
+              }}
               title="Send Request"
               className="flex w-fit cursor-pointer items-center justify-center rounded-lg bg-[#0A5463] px-3 py-1">
               <FaArrowRight className="text-white" />
