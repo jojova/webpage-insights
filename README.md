@@ -15,6 +15,14 @@ WebPage Insights is an AI-powered web assistant with a FastAPI backend, a React/
 - **CSV Analysis & Charting (`/csv/`):** Accepts `.csv` file uploads and answers natural-language queries or saves generated charts using PandasAI (`SmartDataframe`).
 - **Browser Extension & Auth:** Includes a Plasmo extension popup that reads the active browser tab URL and JWT/bcrypt authentication backed by MongoDB.
 
+## Screenshots
+
+| Webpage Q&A | CSV Analysis & Charting |
+| --- | --- |
+| ![Webpage Q&A](docs/screenshots/web-chat.jpg) | ![CSV Analysis and Charting](docs/screenshots/csv-analysis.jpg) |
+| **YouTube Transcription** | **Browser Extension** |
+| ![YouTube Transcription](docs/screenshots/video-transcribe.jpg) | ![Browser Extension](docs/screenshots/browser-extension.jpg) |
+
 ## Project Structure
 
 ```text
