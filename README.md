@@ -65,3 +65,8 @@ cd extension
 npm install
 npm run dev
 ```
+
+## Credits
+
+Built as a final year major project for the B. Tech in Computer Science and Technology at CUSAT, alongside [gokul-krishna-r](https://github.com/gokul-krishna-r), [adilmuhammedy](https://github.com/adilmuhammedy), and [AtharvJ007](https://github.com/AtharvJ007).
+
